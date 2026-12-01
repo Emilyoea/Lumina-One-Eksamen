@@ -1,2 +1,1 @@
-# Lumina One Eksamen
-
+# Lumina-One-Landingpage
