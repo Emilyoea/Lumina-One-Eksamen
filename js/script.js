@@ -36,3 +36,8 @@ knap3.addEventListener("click", function() {
 knap4.addEventListener("click", function() {
     heroBillede.src = "images/Hero/lumina_lavendel_studio.png";
 });
+
+
+
+
+
