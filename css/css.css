@@ -12,12 +12,11 @@
     --hoejtaler2: #DF8E93;
     --hoejtaler3: #B3B099;
     --hoedtaler4: #B094B4;
+    --boks: #EBE5DB;
 }
 
 
-body{
-    background-image: url("../images/PaenereBlomster.png");
-}
+
     
 .flexdemo{
     display: flex;
@@ -26,6 +25,19 @@ body{
     padding: 0 40px;
     background-color: var(--dark-background);
 }
+
+.sticky-baggrund{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; 
+    object-fit: cover; /* Sørger for, at billedet dækker hele området uden at ændre proportionerne */
+    filter: blur(30px);
+    opacity: 0.7;      /* Gør billedet 70% synligt (30% gennemsigtigt) */
+    transform: scale(1.05); /* Zoomer en smule ind, så slørede kanter skjules */
+}
+
 
 /* Navigation */
 nav {
@@ -99,6 +111,7 @@ nav ul {/* får menuen til at ligge på en linje */
 }
 
 .hero img{
+    display: block;
     position: relative;
     width: 110%;
     z-index: 0;
@@ -197,34 +210,145 @@ nav ul {/* får menuen til at ligge på en linje */
 
 
 
-
+/* Boks under hero sektionen med fordelene ved højttaleren */
 .salgsikoner{
     display: flex;
-    justify-content: center;
-    gap: 150px;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    background-color: #f0ece4;
+    justify-content: space-evenly;
+    padding: 15px 0;
+    background-color: var(--boks);
+    font-family: 'Inter', sans-serif;
 }
 
 .fordel{
+    position: relative; /* Gør at teksten kan placeres præcist oven på billedet */
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    text-align: center;
+    cursor: pointer;
+    width: 70px; /* Fast bredde for boksen */
 }
 
 .fordel img{
-    width: 50px;
-    margin-bottom: 10px;
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    transition: opacity 0.3s ease; /* Gør overgangen blød */
+     transform: translateX(12px); /* Prøv dig frem med 10px, 12px eller 15px */
 }
 
 .fordel h2{
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-    color: #7a2e2e;
-    font-weight: 600;
+    position: absolute; /* Lægger teksten oven på billedet */
+    text-align: center;
+    font-size: 24px;
+    font-weight: 100;
+    opacity: 0;         /* Skjuler teksten som standard */
+    transition: opacity 0.3s ease;
+    pointer-events: none; /* Sikrer at musen ikke forstyrres af teksten */
+    color: var(--tekst);
+    white-space: nowrap; /* Forhindrer teksten i at bryde linjen */
 }
+
+/* Når musen holdes over boksen (.fordel) */
+.fordel:hover img {
+  opacity: 0;         /* Billedet bliver usynligt */
+}
+
+.fordel:hover h2 {
+  opacity: 1;         /* Teksten bliver synlig */
+}
+
+
+
+
+/* infosektion med billede og tekst */
+.info-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  max-width: 1440px;
+  margin: 100px auto 40px auto; /* Rykker alle tre kasser samlet nedad */
+}
+
+.info-sektion {
+    background-color: var(--boks);
+    display: flex;
+    max-width: 1440px;
+    margin: 0 auto;
+    height: 600px;
+    overflow: hidden; /* Holder indholdet pænt inde i kassen */
+    border-radius: 30px; /* Tilføjer afrundede hjørner */
+}
+
+.info-sektion:nth-of-type(even) {
+  flex-direction: row-reverse;
+}
+
+.text-box {
+    height: 100%;
+    width: 60%;
+    padding: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    font-family: 'Inter', sans-serif;
+}
+
+.text-box h2 {
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--tekst);
+  margin-bottom: 60px;
+  letter-spacing: 1px;
+}
+
+.text-box p {
+    font-size: 24px;
+    font-style: italic;
+    font-weight: 100;
+    line-height: 2;
+    letter-spacing: 1px;
+    color: var(--tekst);
+
+}
+
+.image-box {
+  width: 40%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* Placerer billedet til højre */
+  overflow: hidden; /* Skjuler alt, der går ud over boksen */
+}
+
+.image-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center; /* Sørger for, at billedet er centreret */
+  display: block;
+}
+
+.bolge-connector {
+  width: 100%;
+  height: 160px; /* Styrer afstanden mellem kasserne */
+  margin-top: -2px; /* Overlapper en smule så der ikke opstår en tynd streg */
+  margin-bottom: -2px;
+  line-height: 0;
+}
+
+.bolge-connector svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bolge-connector.spejlvendt svg {
+  transform: scaleX(-1); /* Vender bølgen modsat vej mellem kasse 2 og 3 */
+}
+
+
+
+
 
 .app{
     display: flex;
