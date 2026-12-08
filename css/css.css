@@ -72,6 +72,7 @@ nav ul {/* får menuen til at ligge på en linje */
     padding-left: 0;
     color: var(--tekst);
     font-family: 'Inter', sans-serif;
+    font-style: italic;
     font-weight: 100;
 }
 
